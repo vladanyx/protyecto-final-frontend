@@ -85,7 +85,7 @@ const Home = () => {
     );
   };
 
-  const filteredElixirs = elixirs.filter((elixir) => elixir.name.includes(search)) 
+  const filteredElixirs = elixirs.filter((elixir) => elixir.name.toLowerCase().includes(search.toLocaleLowerCase())) 
 
   return (
     <>
@@ -121,8 +121,10 @@ const Home = () => {
 
       <input type="search" placeholder="Search elixir" value={search} onChange={ (evento) => setSearch(evento.target.value)}  />
       <section>
-        
-        {filteredElixirs.map((elixir) => (
+
+        {
+            filteredElixirs.length > 0 ? 
+            filteredElixirs.map((elixir) => (
           <div key={elixir.id}>
             <h2>{elixir.name}</h2>
             <p><b>Effect:</b> {elixir.effect ? elixir.effect : "None listed"}</p>
@@ -136,7 +138,10 @@ const Home = () => {
             <button onClick={() => handleEdit(elixir)}>Update potion</button>
             <button onClick={() => handleDelete(elixir.id)}>Delete potion</button>
           </div>
-        ))}
+        ))  : <p>There are no elixirs to display</p>
+    }
+        
+
       </section>
     </>
   );
