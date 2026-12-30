@@ -7,6 +7,7 @@ const Home = () => {
   const [sideEffects, setSideEffect] = useState("");
   const [ingredients, setIngredients] = useState("");
   const [elixirEdit, setElixirEdit] = useState({});
+  const [search, setSearch] = useState("")
 
   const fetchingElixirs = async () => {
     const response = await fetch("https://wizard-world-api.herokuapp.com/elixirs", {
@@ -84,6 +85,8 @@ const Home = () => {
     );
   };
 
+  const filteredElixirs = elixirs.filter((elixir) => elixir.name.includes(search)) 
+
   return (
     <>
       <h1>Elixirs in the wirzarding wourld</h1>
@@ -114,9 +117,12 @@ const Home = () => {
         />
         <button>{elixirEdit.id ? "Save changes" : "Add new potion"}</button>
       </form>
+      <h2>Elixirs</h2>
 
+      <input type="search" placeholder="Search elixir" value={search} onChange={ (evento) => setSearch(evento.target.value)}  />
       <section>
-        {elixirs.map((elixir) => (
+        
+        {filteredElixirs.map((elixir) => (
           <div key={elixir.id}>
             <h2>{elixir.name}</h2>
             <p><b>Effect:</b> {elixir.effect ? elixir.effect : "None listed"}</p>
