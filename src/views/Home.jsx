@@ -120,6 +120,9 @@ const Home = () => {
       <h2>Elixirs</h2>
 
       <input type="search" placeholder="Search elixir" value={search} onChange={ (evento) => setSearch(evento.target.value)}  />
+      
+      <p>Total elixirs: {filteredElixirs.length}</p>
+      
       <section>
 
         {
