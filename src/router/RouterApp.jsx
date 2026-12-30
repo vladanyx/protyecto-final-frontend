@@ -12,8 +12,8 @@ const RouterApp = () => {
         <Header />
         <Routes>
             <Route path="/" element={<Home/>}/>
-            <Route path="/sobre-nosotros" element={<AboutUs/>}/>
-            <Route path="/contacto" element={<Contact/>}/>
+            <Route path="/about-us" element={<AboutUs/>}/>
+            <Route path="/contact" element={<Contact/>}/>
         </Routes>
     </BrowserRouter>
     </>

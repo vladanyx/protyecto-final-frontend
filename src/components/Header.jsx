@@ -5,9 +5,9 @@ const Header = () => {
     return <header>
         <nav>
             <ul>
-                <li><Link to="/">Inicio</Link></li>
-                <li><Link to="/sobre-nosotros">Sobre nosotros</Link></li>
-                <li><Link to="/contacto">Contacto</Link></li>
+                <li><Link to="/">Elixirs</Link></li>
+                <li><Link to="/abou-us">About us</Link></li>
+                <li><Link to="/contact">Contact</Link></li>
             </ul>
         </nav>
     </header>
