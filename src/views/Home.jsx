@@ -91,7 +91,7 @@ const Home = () => {
 
   return (
     <div className="page">
-      <h1 className="title">Elixirs in the wirzarding wourld</h1>
+      <h1 className="title">Elixirs in the wirzarding world</h1>
 
       <form className="potion-form" onSubmit={handleSubmit}>
         <input
