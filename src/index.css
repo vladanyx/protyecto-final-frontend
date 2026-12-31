@@ -3,3 +3,251 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+:root {
+  --black: #09090b;
+  --dark-gray: #16161a;
+  --dark-gray-hover: #1f1f25;
+  --border-gray: #2c2c35;
+  --pink: #ff4da6;
+  --pink-bright: #ff77bc;
+  --pink-glow: rgba(255, 77, 166, 0.22);
+  --white: #f8f8fa;
+  --muted: #b3b3bf;
+}
+
+
+
+body {
+  margin: 0;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.site-header {
+  background-color: var(--dark-gray, #16161a);
+  border-bottom: 2px solid var(--pink, #ff4da6);
+  padding: 0.9rem 1.25rem;
+}
+
+.site-nav {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--white, #f8f8fa);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-list a:hover {
+  color: var(--pink-bright, #ff77bc);
+  background-color: var(--pink-glow, rgba(255, 77, 166, 0.22));
+  border-color: var(--pink, #ff4da6);
+}
+
+.nav-list a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--pink-glow, rgba(255, 77, 166, 0.22));
+  border-color: var(--pink, #ff4da6);
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--pink);
+  font-size: 2rem;
+  border-bottom: 2px solid var(--pink);
+  padding-bottom: 0.6rem;
+}
+
+.potion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: var(--dark-gray);
+  border: 1px solid var(--pink);
+  border-radius: 10px;
+  padding: 1.25rem;
+  max-width: 460px;
+}
+
+.potion-form input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-gray);
+  background-color: var(--black);
+  color: var(--white);
+  font-size: 0.95rem;
+}
+
+.potion-form input::placeholder {
+  color: var(--muted);
+}
+
+.potion-form input:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-glow);
+}
+
+.potion-form button {
+  margin-top: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--pink);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.potion-form button:hover {
+  background-color: var(--pink-bright);
+}
+
+/* Search & counter row */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar h2 {
+  margin: 0;
+  color: var(--pink-bright);
+}
+
+.search-box {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--pink);
+  background-color: var(--dark-gray);
+  color: var(--white);
+  font-size: 0.95rem;
+  min-width: 240px;
+}
+
+.search-box:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--pink-glow);
+}
+
+.counter {
+  margin: 0;
+  color: var(--muted);
+}
+
+.counter strong {
+  color: var(--pink);
+}
+
+/* Cards container */
+.elixirs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.elixir-card {
+  background-color: var(--dark-gray);
+  border: 1px solid var(--border-gray);
+  border-top: 3px solid var(--pink);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.elixir-card:hover {
+  background-color: var(--dark-gray-hover);
+}
+
+.elixir-card h2 {
+  margin: 0 0 0.5rem;
+  color: var(--pink);
+  font-size: 1.15rem;
+}
+
+.elixir-card p {
+  margin: 0.35rem 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.elixir-card b {
+  color: var(--white);
+}
+
+/* Gap between Update and Delete buttons */
+.card-buttons {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.card-buttons button {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-update {
+  background-color: var(--pink);
+  color: var(--black);
+  border: 1px solid var(--pink);
+}
+
+.btn-update:hover {
+  background-color: var(--pink-bright);
+}
+
+.btn-delete {
+  background-color: transparent;
+  color: var(--pink-bright);
+  border: 1px solid var(--pink);
+}
+
+.btn-delete:hover {
+  background-color: var(--pink-glow);
+}
+
+.empty-msg {
+  color: var(--pink-bright);
+}
